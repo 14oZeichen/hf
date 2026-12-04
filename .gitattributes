@@ -1,0 +1,5 @@
+# Explicit language attribution for GitHub's language statistics
+*.go linguist-language=Go
+*.rs linguist-language=Rust
+*.zsh linguist-language=Shell
+*.sh linguist-language=Shell
