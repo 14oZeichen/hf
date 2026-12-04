@@ -1,0 +1,71 @@
+/* ============================================================
+   ASCII Bierglas — Layout & 16-Farben-Palette
+   ------------------------------------------------------------
+   Die 16 Bildfarben:
+    1  #FFFDF5  Schaum-Glanzlicht        9  #FFD54F  Bier Band 2
+    2  #FFF8E1  Schaum-Zeichen/Tropfen  10  #FBC02D  Bier Band 3
+    3  #FFF8E1  Schaum flaeche hell     11  #F9A825  Bier Band 4
+    4  #FFF3D6  Schaum flaeche mitte    12  #F57F17  Bier Band 5
+    5  #EFDDB0  Schaum flaeche Schatten 13  #EF6C00  Bier Band 6
+    6  #D9BC80  Schaum-Textur           14  #B0BEC5  Glas hell
+    7  #FFFDE7  Bierblasen              15  #90A4AE  Glas mittel
+    8  #FFE082  Bier Band 1             16  #78909C  Glas dunkel
+   plus #CFD8DC fuer Reflexe/Kondens (Glas-Highlight)
+   ============================================================ */
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 42%, rgba(255,173,51,.16), transparent 70%),
+    radial-gradient(ellipse 100% 100% at 50% 45%, #1d160b 0%, #0f0b06 55%, #080604 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: "Courier New", Courier, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  font-size: 22px; line-height: 1.05; font-weight: bold;
+  white-space: pre;
+  filter:
+    drop-shadow(0 0 20px rgba(255,183,64,.28))
+    drop-shadow(0 0 64px rgba(255,140,0,.12));
+}
+
+/* Schaum */
+.fp  { color:#FFFDF5; }            /* Glanzlicht auf den Schaumkronen */
+.fc  { color:#FFF8E1; }            /* Schaumzeichen ueber dem Rand    */
+.f1  { background:#FFF8E1; }       /* Schaumflaeche hinten (hell)     */
+.f2  { background:#FFF3D6; }       /* Schaumflaeche mitte             */
+.f3  { background:#EFDDB0; }       /* Schaumflaeche vorn (Schatten)   */
+.fx  { color:#D9BC80; }            /* Schaum-Textur (° o O ~)         */
+.dr  { color:#FFF8E1; }            /* Schaumtropfen an der Frontwand  */
+
+/* Bier — 6 Hoehenbänder, oben hell nach unten tief */
+.b1  { background:#FFE082; }
+.b2  { background:#FFD54F; }
+.b3  { background:#FBC02D; }
+.b4  { background:#F9A825; }
+.b5  { background:#F57F17; }
+.b6  { background:#EF6C00; }
+.bub { color:#FFFDE7; }            /* aufsteigende Blasen */
+
+/* Glas */
+.g1  { color:#B0BEC5; }            /* Waende, Rand              */
+.g2  { color:#90A4AE; }            /* Konischer Abschluss       */
+.g3  { color:#78909C; }            /* Frontbogen + Boden        */
+.hl  { color:#CFD8DC; }            /* Reflexe & Kondenswasser   */
+
+.shadow {
+  width: 340px; height: 26px; margin-top: 12px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.7), rgba(0,0,0,0) 70%);
+}
+
+.prost {
+  margin-top: 8px;
+  color:#FFD54F;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px; letter-spacing: .5em; text-indent: .5em;
+  text-shadow: 0 0 18px rgba(255,190,60,.5);
+}
