@@ -1,10 +1,10 @@
 #!/bin/bash
 # Copyright (c) 2026 Heiko Fürstmann
-# Erstellt am 04.12.2026
+# Created on 04.12.2026
 #
-# hf_bash - kleines Kommandozeilen-Tool (Bash-Version von hf)
+# hf_bash - small command line tool (Bash version of hf)
 
-VERSION="0.9"
+VERSION="0.0.2"
 
 print_help() {
   cat <<EOF
@@ -12,27 +12,31 @@ hf_bash - Kommandozeilen-Tool
 
 Aufruf:
   hf_bash             Zeigt die lokale IP-Adresse an
-  hf_bash -help       Diese Hilfe
+  hf_bash --help      Diese Hilfe
   hf_bash --Version   Zeigt die Programmversion an
 EOF
 }
 
 print_ip() {
   local iface ip
-  # Schnittstelle des Default-Gateways ermitteln, Fallback: en0
+
+  # Determine the interface of the default gateway, fallback: en0
   iface=$(route -n get default 2>/dev/null | awk '/interface:/{print $2}')
   iface=${iface:-en0}
+
   ip=$(ipconfig getifaddr "$iface" 2>/dev/null)
+
   if [[ -n "$ip" ]]; then
     echo "$ip"
   else
     echo "hf_bash: keine IP-Adresse gefunden (Schnittstelle: $iface)" >&2
     return 1
   fi
+
 }
 
 case "$1" in
-  -help)
+  --help)
     print_help
     ;;
   --Version)
@@ -43,7 +47,7 @@ case "$1" in
     ;;
   *)
     echo "hf_bash: unbekannte Option: $1" >&2
-    echo "Nutze -help für die Hilfe." >&2
+    echo "Nutze --help für die Hilfe." >&2
     exit 1
     ;;
 esac
