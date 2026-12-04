@@ -8,12 +8,12 @@ VERSION="0.0.2"
 
 print_help() {
   cat <<EOF
-hf_bash - Kommandozeilen-Tool
+hf_bash - command line tool
 
-Aufruf:
-  hf_bash             Zeigt die lokale IP-Adresse an
-  hf_bash --help      Diese Hilfe
-  hf_bash --Version   Zeigt die Programmversion an
+Usage:
+  hf_bash             Shows the local IP address
+  hf_bash --help      Shows this help
+  hf_bash --Version   Shows the program version
 EOF
 }
 
@@ -29,7 +29,7 @@ print_ip() {
   if [[ -n "$ip" ]]; then
     echo "$ip"
   else
-    echo "hf_bash: keine IP-Adresse gefunden (Schnittstelle: $iface)" >&2
+    echo "hf_bash: no IP address found (interface: $iface)" >&2
     return 1
   fi
 
@@ -46,8 +46,8 @@ case "$1" in
     print_ip
     ;;
   *)
-    echo "hf_bash: unbekannte Option: $1" >&2
-    echo "Nutze --help für die Hilfe." >&2
+    echo "hf_bash: unknown option: $1" >&2
+    echo "Use --help to display the help." >&2
     exit 1
     ;;
 esac

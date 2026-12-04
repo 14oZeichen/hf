@@ -1,27 +1,26 @@
 #!/bin/zsh
 # Copyright (c) 2026 Heiko Fürstmann
-# Erstellt am 04.12.2026
+# Created on 04.12.2026
 #
-# hf - kleines Kommandozeilen-Tool
+# hf - small command line tool
 
 VERSION="0.0.2"
 
 print_help() {
   cat <<EOF
-hf - Kommandozeilen-Tool
+hf - command line tool
 
-Aufruf:
-  hf             Zeigt die lokale IP-Adresse an
-  hf --help      Diese Hilfe
-  hf --Version   Zeigt die Programmversion an
+Usage:
+  hf             Shows the local IP address
+  hf --help      Shows this help
+  hf --Version   Shows the program version
 EOF
 }
 
 print_ip() {
   local iface ip
 
-  # Schnittstelle des Default-Gateways ermitteln, Fallback: en0
-
+  # Determine the interface of the default gateway, fallback: en0
   iface=$(route -n get default 2>/dev/null | awk '/interface:/{print $2}')
   iface=${iface:-en0}
 
@@ -30,7 +29,7 @@ print_ip() {
   if [[ -n "$ip" ]]; then
     echo "$ip"
   else
-    echo "hf: keine IP-Adresse gefunden (Schnittstelle: $iface)" >&2
+    echo "hf: no IP address found (interface: $iface)" >&2
     return 1
   fi
 
@@ -47,8 +46,8 @@ case "$1" in
     print_ip
     ;;
   *)
-    echo "hf: unbekannte Option: $1" >&2
-    echo "Nutze --help für die Hilfe." >&2
+    echo "hf: unknown option: $1" >&2
+    echo "Use --help to display the help." >&2
     exit 1
     ;;
 esac
